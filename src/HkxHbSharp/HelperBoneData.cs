@@ -18,7 +18,10 @@ public sealed class HelperBoneData
     public List<PoseDriven> PoseDrivens { get; } = [];
 }
 
-/// <summary>Watches one bone against a base bone. Swing-twist about <see cref="AimAxis"/> gives roll, horizontal and vertical bend.</summary>
+/// <summary>
+/// Watches one bone against a base bone. Swing-twist about <see cref="AimAxis"/> gives roll, horizontal and vertical bend;
+/// how far the bone has moved from <see cref="BaseTranslate"/> gives its position.
+/// </summary>
 public sealed class DriverBone
 {
     public int BoneId { get; set; }
@@ -38,6 +41,12 @@ public enum DriverAttribute
     BendH = 1,
     /// <summary>Swing around the side axis, aim x up.</summary>
     BendV = 2,
+    /// <summary>Movement from the rest position along the base bone's X axis.</summary>
+    TranslateX = 3,
+    /// <summary>Movement from the rest position along the base bone's Y axis.</summary>
+    TranslateY = 4,
+    /// <summary>Movement from the rest position along the base bone's Z axis.</summary>
+    TranslateZ = 5,
 }
 
 /// <summary>A cubic Hermite curve from one driver bone's angle to a value.</summary>
