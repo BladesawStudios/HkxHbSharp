@@ -1,16 +1,16 @@
 namespace HkxHbSharp;
 
-/// <summary>Cubic Hermite spline through keys, clamped to the first and last value outside their range.</summary>
+/// <summary>Cubic Hermite spline through keys. Outside their range it holds the end value, or runs on along the end slope.</summary>
 public static class HermiteCurve
 {
-    public static float Evaluate(IReadOnlyList<HermiteKey> keys, float t)
+    public static float Evaluate(IReadOnlyList<HermiteKey> keys, float t, bool extend = false)
     {
         if (keys.Count == 0) return 0f;
         if (keys.Count == 1) return keys[0].Value;
 
         int last = keys.Count - 1;
-        if (t <= keys[0].Time) return keys[0].Value;
-        if (t >= keys[last].Time) return keys[last].Value;
+        if (t <= keys[0].Time) return keys[0].Value + (extend ? (t - keys[0].Time) * keys[0].InSlope : 0f);
+        if (t >= keys[last].Time) return keys[last].Value + (extend ? (t - keys[last].Time) * keys[last].OutSlope : 0f);
 
         // The interval [i, i + 1] holding t.
         int low = 0, high = last;
